@@ -335,7 +335,7 @@ That writes this stanza to `mach.toml`:
 ```toml
 [dep.shader]
 git = "https://github.com/briar-systems/mach-shader"
-version = "^0.7.0"
+version = "^0.7.1"
 ```
 
 Requires a Mach compiler with `#[intrinsic]`, the `#[gpu.*]` shader decorators and
@@ -349,8 +349,8 @@ hand-maintaining it would let the widths drift apart. `src/atomic.mach` and
 `src/subgroup.mach` are generated the same way, by `tools/genatomic.py` and
 `tools/gensubgroup.py`, from their instructions and the types each takes, and
 `src/compare.mach`, `src/logic.mach` and `src/vector.mach` by `tools/gencore.py`. Each
-generator passes its output through `mach fmt -` and writes the mach 7 forms, so it needs
-mach 7.0.0 or newer (see `tools/README.md`), either the `mach` on `PATH` or the one the `MACH`
+generator passes its output through `mach fmt -` and writes the mach 8 forms, so it needs
+mach 8.0.0 or newer (see `tools/README.md`), either the `mach` on `PATH` or the one the `MACH`
 environment variable names, and a formatted tree never drifts from it.
 
 The library itself compiles to nothing - every declaration is bodyless - so

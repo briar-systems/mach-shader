@@ -1,7 +1,7 @@
 [project]
 id = "shader"
-version = "0.7.0"
-mach = "^7"
+version = "0.7.1"
+mach = "^8"
 src = "src"
 work = "out/{target.name}/{profile.name}"
 
