@@ -33,7 +33,7 @@ for module in conform/out/*/*.spv; do
 done
 
 # the maths shader is generated from the library's own declarations, so it calls
-# every one of them. a decorator can still name a plausible instruction that never
+# every one of them. an attribute can still name a plausible instruction that never
 # reaches the module, so each entry must leave its own instruction there, at its own
 # types, with OpDot as core rather than as an extended instruction
 MACH="$MACH_COMPILER" python3 tools/genmath.py --conform | diff -u conform/src/conform_frag.mach -

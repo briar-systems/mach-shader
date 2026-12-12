@@ -1,7 +1,7 @@
 # Shader-side maths: the functions that ARE SPIR-V instructions.
 #
 # Every declaration here is one SPIR-V instruction, named by an `#[intrinsic(target, set,
-# name)]` decorator the compiler reads at the call site. A call to `normalize3`
+# name)]` attribute the compiler reads at the call site. A call to `normalize3`
 # in a shader does not become a call at all: it becomes the instruction, inline,
 # in the calling function's body.
 #
@@ -1329,7 +1329,7 @@ pub fun fwidth_coarse_4(p: f32x4) f32x4;
 #
 # `dot` is the odd instruction of the group. GLSL spells it beside `length` and
 # `normalize`, but it is not a GLSL.std.450 entry at all; it is core `OpDot`, and
-# its decorator says so.
+# its attribute says so.
 
 # ----- f32x2 -----
 

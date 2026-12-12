@@ -15,7 +15,7 @@ import machfmt
 HEADER = '''# Shader-side maths: the functions that ARE SPIR-V instructions.
 #
 # Every declaration here is one SPIR-V instruction, named by an `#[intrinsic(target, set,
-# name)]` decorator the compiler reads at the call site. A call to `normalize3`
+# name)]` attribute the compiler reads at the call site. A call to `normalize3`
 # in a shader does not become a call at all: it becomes the instruction, inline,
 # in the calling function's body.
 #
@@ -306,7 +306,7 @@ out.append('''
 #
 # `dot` is the odd instruction of the group. GLSL spells it beside `length` and
 # `normalize`, but it is not a GLSL.std.450 entry at all; it is core `OpDot`, and
-# its decorator says so.
+# its attribute says so.
 ''')
 
 GEOM_1 = [
@@ -479,7 +479,7 @@ text = "\n".join(out)
 CONFORM_HEADER = '''# Calls every entry in `shader.math`.
 #
 # This exists to be compiled, not to shade anything. Each call forces the
-# compiler to resolve an `#[intrinsic]` decorator and emit the instruction at that
+# compiler to resolve an `#[intrinsic]` attribute and emit the instruction at that
 # operand width, so a wrong instruction name or a signature SPIR-V rejects turns
 # into a build failure here. The library on its own compiles to nothing and would
 # catch neither.

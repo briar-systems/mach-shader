@@ -316,7 +316,7 @@ MODULES = {"compare": compare, "logic": logic, "vector": vector}
 CONFORM_HEADER = '''# Calls every entry in `shader.{module}`.
 #
 # This exists to be compiled, not to be dispatched. Each call forces the compiler to
-# resolve an `#[intrinsic]` decorator and emit the instruction at that type, so a wrong
+# resolve an `#[intrinsic]` attribute and emit the instruction at that type, so a wrong
 # instruction name or a signature SPIR-V rejects turns into a build failure here, and
 # `tools/instcheck.py` finds each instruction in the built module at its own types. The
 # target names no `env`, so it holds every capability a 16- or 64-bit entry needs.
