@@ -1,7 +1,7 @@
 # Calls every entry in `shader.math`.
 #
 # This exists to be compiled, not to shade anything. Each call forces the
-# compiler to resolve an `#[intrinsic]` decorator and emit the instruction at that
+# compiler to resolve an `#[intrinsic]` attribute and emit the instruction at that
 # operand width, so a wrong instruction name or a signature SPIR-V rejects turns
 # into a build failure here. The library on its own compiles to nothing and would
 # catch neither.

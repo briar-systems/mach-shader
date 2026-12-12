@@ -2,7 +2,7 @@
 #
 # The library itself cannot be built into anything: it is nothing but bodyless
 # declarations, so `mach build` on it emits nothing and proves nothing. This
-# project is the actual check. A decorator naming an instruction that does not
+# project is the actual check. An attribute naming an instruction that does not
 # exist, or a signature SPIR-V will not accept at that width, fails here and
 # nowhere else.
 
