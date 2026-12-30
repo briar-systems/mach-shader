@@ -99,6 +99,27 @@ pub fun floor(x: f32) f32;
 #[intrinsic("spirv", "GLSL.std.450", "Ceil")]
 pub fun ceil(x: f32) f32;
 
+# Round to the nearest integer.
+# ---
+# x:   The value.
+# ret: the nearest integer to x, with ties to even
+#[intrinsic("spirv", "GLSL.std.450", "RoundEven")]
+pub fun round_even(x: f32) f32;
+
+# Round to the nearest integer.
+# ---
+# x:   The value.
+# ret: the nearest integer to x, with ties decided by the implementation
+#[intrinsic("spirv", "GLSL.std.450", "Round")]
+pub fun round(x: f32) f32;
+
+# Truncate toward zero.
+# ---
+# x:   The value.
+# ret: the integer part of x
+#[intrinsic("spirv", "GLSL.std.450", "Trunc")]
+pub fun trunc(x: f32) f32;
+
 # Fractional part.
 # ---
 # x:   The value.
@@ -344,6 +365,27 @@ pub fun floor_2(x: f32x2) f32x2;
 # ret: ceil(x) per lane
 #[intrinsic("spirv", "GLSL.std.450", "Ceil")]
 pub fun ceil_2(x: f32x2) f32x2;
+
+# Round to the nearest integer, per lane.
+# ---
+# x:   The values, one per lane.
+# ret: the nearest integer to x, with ties to even per lane
+#[intrinsic("spirv", "GLSL.std.450", "RoundEven")]
+pub fun round_even_2(x: f32x2) f32x2;
+
+# Round to the nearest integer, per lane.
+# ---
+# x:   The values, one per lane.
+# ret: the nearest integer to x, with ties decided by the implementation per lane
+#[intrinsic("spirv", "GLSL.std.450", "Round")]
+pub fun round_2(x: f32x2) f32x2;
+
+# Truncate toward zero, per lane.
+# ---
+# x:   The values, one per lane.
+# ret: the integer part of x per lane
+#[intrinsic("spirv", "GLSL.std.450", "Trunc")]
+pub fun trunc_2(x: f32x2) f32x2;
 
 # Fractional part, per lane.
 # ---
@@ -591,6 +633,27 @@ pub fun floor_3(x: f32x3) f32x3;
 #[intrinsic("spirv", "GLSL.std.450", "Ceil")]
 pub fun ceil_3(x: f32x3) f32x3;
 
+# Round to the nearest integer, per lane.
+# ---
+# x:   The values, one per lane.
+# ret: the nearest integer to x, with ties to even per lane
+#[intrinsic("spirv", "GLSL.std.450", "RoundEven")]
+pub fun round_even_3(x: f32x3) f32x3;
+
+# Round to the nearest integer, per lane.
+# ---
+# x:   The values, one per lane.
+# ret: the nearest integer to x, with ties decided by the implementation per lane
+#[intrinsic("spirv", "GLSL.std.450", "Round")]
+pub fun round_3(x: f32x3) f32x3;
+
+# Truncate toward zero, per lane.
+# ---
+# x:   The values, one per lane.
+# ret: the integer part of x per lane
+#[intrinsic("spirv", "GLSL.std.450", "Trunc")]
+pub fun trunc_3(x: f32x3) f32x3;
+
 # Fractional part, per lane.
 # ---
 # x:   The values, one per lane.
@@ -836,6 +899,27 @@ pub fun floor_4(x: f32x4) f32x4;
 # ret: ceil(x) per lane
 #[intrinsic("spirv", "GLSL.std.450", "Ceil")]
 pub fun ceil_4(x: f32x4) f32x4;
+
+# Round to the nearest integer, per lane.
+# ---
+# x:   The values, one per lane.
+# ret: the nearest integer to x, with ties to even per lane
+#[intrinsic("spirv", "GLSL.std.450", "RoundEven")]
+pub fun round_even_4(x: f32x4) f32x4;
+
+# Round to the nearest integer, per lane.
+# ---
+# x:   The values, one per lane.
+# ret: the nearest integer to x, with ties decided by the implementation per lane
+#[intrinsic("spirv", "GLSL.std.450", "Round")]
+pub fun round_4(x: f32x4) f32x4;
+
+# Truncate toward zero, per lane.
+# ---
+# x:   The values, one per lane.
+# ret: the integer part of x per lane
+#[intrinsic("spirv", "GLSL.std.450", "Trunc")]
+pub fun trunc_4(x: f32x4) f32x4;
 
 # Fractional part, per lane.
 # ---
