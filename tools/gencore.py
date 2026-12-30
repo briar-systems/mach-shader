@@ -321,9 +321,9 @@ CONFORM_HEADER = '''# Calls every entry in `shader.{module}`.
 # `tools/instcheck.py` finds each instruction in the built module at its own types. The
 # target names no `env`, so it holds every capability a 16- or 64-bit entry needs.
 #
-# Every value comes from a storage buffer and is cast only between integers or between
-# floats, so the module holds no comparison or select the program did not call, and every
-# result is added to a total written to a buffer, so no call can be eliminated as dead.
+# Read each lane at its own type and sum results at that type. Float conversions
+# can introduce rounding and selects, and slicing a wider vector can introduce a
+# shuffle. Only the declarations under test should emit those instructions.
 #
 # This file is generated from the declarations `tools/gencore.py` writes, so an entry
 # added to its table is called here without an edit. Run
@@ -332,14 +332,11 @@ CONFORM_HEADER = '''# Calls every entry in `shader.{module}`.
 use m: shader.{module};
 
 rec Inputs {{
-    u: [2]u32x4;
-    i: [2]i32x4;
-    f: [2]f32x4;
+{inputs}
 }}
 
 rec Outputs {{
-    u: u32;
-    f: f32;
+{outputs}
 }}
 
 #[gpu.storage(0, 0, "readonly")]
@@ -351,23 +348,20 @@ var outputs: Outputs;
 
 def conform(module, decls):
     """A compute stage calling every declaration of `module` once."""
-    prelude, made = [], {}
+    prelude, made = [], set()
+    inputs, outputs = {}, {}
 
     def value(ty, i):
-        # every type alternates between two values, read from the two rows of its kind
         scalar, lanes = (ty.split("x") + ["1"])[:2]
-        row = "x" if i % 2 == 0 else "y"
-        name = f"{row}_{ty}"
+        row = i % 2
+        name = f"{'xy'[row]}_{ty}"
         if name not in made:
-            base = {"i": "i32", "u": "u32", "f": "f32"}[scalar[0]]
-            cast = "" if scalar == base else f"::{scalar}"
-            source = f"inputs.{scalar[0]}[{i % 2}]"
-            if lanes == "1":
-                init = f"{source}[0]{cast}"
-            else:
-                init = f"{ty}{{{', '.join(f'{source}[{k}]{cast}' for k in range(int(lanes)))}}}"
+            inputs[scalar] = f"    v_{scalar}: [2][4]{scalar};"
+            source = f"inputs.v_{scalar}[{row}]"
+            parts = [f"{source}[{k}]" for k in range(int(lanes))]
+            init = parts[0] if lanes == "1" else f"{ty}{{{', '.join(parts)}}}"
             prelude.append(f"    val {name}: {ty} = {init};")
-            made[name] = True
+            made.add(name)
         return name
 
     body = []
@@ -376,13 +370,14 @@ def conform(module, decls):
         body.append(f"    val r{n}: {d.ret} = m.{d.name}({', '.join(args)});")
         scalar = d.ret.split("x")[0]
         lane = f"r{n}" if "x" not in d.ret else f"r{n}[0]"
-        if scalar[0] == "f":
-            body.append(f"    total_f = total_f + {lane if scalar == 'f32' else lane + '::f32'};")
-        else:
-            body.append(f"    total_u = total_u + {lane if scalar == 'u32' else lane + '::u32'};")
-    return "\n".join([CONFORM_HEADER.format(module=module), '#[gpu.stage("compute")]', "#[gpu.workgroup(1, 1, 1)]",
-                      "fun comp_main() {", *prelude, "    var total_u: u32 = 0;", "    var total_f: f32 = 0.0;", *body,
-                      "    outputs.u = total_u;", "    outputs.f = total_f;", "}", ""])
+        outputs[scalar] = f"    v_{scalar}: {scalar};"
+        body.append(f"    total_{scalar} = total_{scalar} + {lane};")
+
+    header = CONFORM_HEADER.format(module=module, inputs="\n".join(inputs.values()), outputs="\n".join(outputs.values()))
+    totals = [f"    var total_{ty}: {ty} = {'0.0' if ty in FLOATS else '0'};" for ty in outputs]
+    stores = [f"    outputs.v_{ty} = total_{ty};" for ty in outputs]
+    return "\n".join([header, '#[gpu.stage("compute")]', "#[gpu.workgroup(1, 1, 1)]",
+                      "fun comp_main() {", *prelude, *totals, *body, *stores, "}", ""])
 
 
 def main():
