@@ -339,7 +339,7 @@ That writes this stanza to `mach.toml`:
 ```toml
 [dep.shader]
 git = "https://github.com/briar-systems/mach-shader"
-version = "^0.7.1"
+version = "^0.8.0"
 ```
 
 Requires a Mach compiler with `#[intrinsic]`, the `#[gpu.*]` shader attributes and

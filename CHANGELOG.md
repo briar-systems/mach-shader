@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-29
+
+### Added
+- `shader.math` now rounds `f32` values and two-, three- and four-lane vectors. `round_even` rounds to nearest with ties to even, `round` rounds to nearest with implementation-defined ties, and `trunc` rounds toward zero ([#71](https://github.com/briar-systems/mach-shader/issues/71)).
+
+### Fixed
+- The conformance shaders no longer introduce extra instructions from conversions and vector construction on Mach 8.27. The exact instruction checks now cover `shader.math` in both debug and release ([#72](https://github.com/briar-systems/mach-shader/issues/72)).
+
 ## [0.7.1] - 2026-12-11
 
 ### Changed
@@ -98,7 +106,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The width-carrying naming rule: scalar entries take the plain name, and vector entries end in their lane count (`sqrt_3`, `dot_3`, `cross_3`).
 - `tools/genmath.py`, which generates `src/math.mach`, and `conform/`, the conformance shader CI validates with `spirv-val`.
 
-[Unreleased]: https://github.com/briar-systems/mach-shader/compare/v0.3.1...dev
+[Unreleased]: https://github.com/briar-systems/mach-shader/compare/v0.8.0...main
+[0.8.0]: https://github.com/briar-systems/mach-shader/compare/v0.7.1...v0.8.0
+[0.7.1]: https://github.com/briar-systems/mach-shader/compare/v0.7.0...v0.7.1
+[0.7.0]: https://github.com/briar-systems/mach-shader/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/briar-systems/mach-shader/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/briar-systems/mach-shader/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/briar-systems/mach-shader/compare/v0.3.2...v0.4.0
+[0.3.2]: https://github.com/briar-systems/mach-shader/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/briar-systems/mach-shader/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/briar-systems/mach-shader/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/briar-systems/mach-shader/compare/v0.1.0...v0.2.0
