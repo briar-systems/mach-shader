@@ -327,20 +327,18 @@ shader wanted the 3-wide one, which is the common case in lighting.
 
 ## Using it
 
-Add it with `mach dep add`, which declares the dependency at a caret range over
-the newest compatible release and realizes it:
+From the consuming project's root, run:
 
 ```sh
 mach dep add . shader --git https://github.com/briar-systems/mach-shader
 ```
 
-That writes this stanza to `mach.toml`:
+Mach writes `[dep.shader]` to `mach.toml` with a caret range for the newest
+compatible release and a `pin` for its exact commit. Commit `mach.toml` so
+`mach dep pull .` uses the same revision on another machine.
 
-```toml
-[dep.shader]
-git = "https://github.com/briar-systems/mach-shader"
-version = "^0.8.0"
-```
+If you wrote the `git` and `version` fields by hand, run `mach dep update . shader`
+to resolve the range and write the pin before pulling.
 
 Requires a Mach compiler with `#[intrinsic]`, the `#[gpu.*]` shader attributes and
 handle operands written as literals.
