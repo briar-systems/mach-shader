@@ -38,14 +38,12 @@ done
 # types, with OpDot as core rather than as an extended instruction
 MACH="$MACH_COMPILER" python3 tools/genmath.py --conform | diff -u conform/src/conform_frag.mach -
 echo "conform/src/conform_frag.mach matches tools/genmath.py --conform"
-spirv-dis conform/out/release/conform_frag.spv > "$scratch/conform.spvasm"
-python3 tools/instcheck.py src/math.mach "$scratch/conform.spvasm"
+for profile in debug release; do
+  spirv-dis "conform/out/$profile/conform_frag.spv" > "$scratch/math_$profile.spvasm"
+  python3 tools/instcheck.py src/math.mach "$scratch/math_$profile.spvasm"
 
-# the same proof for the modules tools/gencore.py writes, each against its own compute
-# stage, at both optimization levels, since a value the optimizer folds is still held
-# to its own instruction
-for module in compare logic vector; do
-  for profile in debug release; do
+  # check each core module against its own compute stage at the same optimization level
+  for module in compare logic vector; do
     spirv-dis "conform/out/$profile/conform_${module}_comp.spv" > "$scratch/${module}_$profile.spvasm"
     python3 tools/instcheck.py "src/$module.mach" "$scratch/${module}_$profile.spvasm"
   done

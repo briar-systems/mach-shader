@@ -487,7 +487,8 @@ CONFORM_HEADER = '''# Calls every entry in `shader.math`.
 # into a build failure here. The library on its own compiles to nothing and would
 # catch neither.
 #
-# Every result is added to the output so no call can be eliminated as dead.
+# Keep integer results live in a separate output. Converting them to floats can
+# introduce FindUMsb instructions unrelated to the calls under test.
 #
 # This file is generated from the declarations `tools/genmath.py` writes, so an
 # entry added to the table is called here without an edit. Run
@@ -512,6 +513,8 @@ var s:  f32;
 
 #[gpu.output(0)]
 var out_colour: f32x4;
+#[gpu.output(1)]
+var out_integer: u32;
 '''
 
 SIGNATURE = re.compile(r"pub fun (\w+)\(([^)]*)\) ([\w\[\]]+);")
@@ -564,10 +567,13 @@ def conform(library):
         for place, ty in places:
             scalar, width = lanes(ty)
             lane = place if width == 1 else f"{place}[0]"
-            body.append(f"    total = total + {lane if scalar == 'f32' else lane + '::f32'};")
+            if scalar == "f32":
+                body.append(f"    total = total + {lane};")
+            else:
+                body.append(f"    integer = integer + {lane if scalar == 'u32' else lane + '::u32'};")
     return "\n".join([CONFORM_HEADER, "#[gpu.stage(\"fragment\")]", "fun frag_main() {",
-                      *prelude, "    var total: f32 = 0.0;", *body,
-                      "    out_colour = f32x4{total, total, total, total};", "}", ""])
+                      *prelude, "    var total: f32 = 0.0;", "    var integer: u32 = 0;", *body,
+                      "    out_colour = f32x4{total, total, total, total};", "    out_integer = integer;", "}", ""])
 
 
 machfmt.emit("genmath", conform(text) if sys.argv[1:] == ["--conform"] else text)
