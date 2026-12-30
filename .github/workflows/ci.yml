@@ -26,7 +26,6 @@ env:
   PROFILE: ${{ inputs.profile || 'debug' }}
 
 jobs:
-  # every declaration is bodyless, so there is nothing to test, only every artifact to build for every target
   test:
     name: test (${{ matrix.runner }})
     runs-on: ${{ matrix.runner }}
@@ -58,6 +57,14 @@ jobs:
       - if: strategy.job-index == 0
         run: mach fmt --check .
       - run: mach build . --all -p "$PROFILE"
+
+      # host builds do not lower the intrinsic declarations to SPIR-V
+      - name: verify shader conformance
+        if: runner.os == 'Linux' && strategy.job-index == 0
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends spirv-tools
+          bash conform/verify.sh
 
   gate:
     if: always()
